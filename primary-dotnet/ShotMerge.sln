@@ -1,0 +1,62 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{6D8C5AFE-4D7B-4E2C-9185-43CC86860798}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShotMerge.Core", "src\ShotMerge.Core\ShotMerge.Core.csproj", "{C1527788-764E-4A02-82F8-1F29413CEEEA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShotMerge.Transport.Lan", "src\ShotMerge.Transport.Lan\ShotMerge.Transport.Lan.csproj", "{AA085BEB-7D4A-4EC8-916D-90F5E57FC1E7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShotMerge.App", "src\ShotMerge.App\ShotMerge.App.csproj", "{7B68098B-8BA1-425E-AA98-23D531481E72}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShotMerge.Server", "src\ShotMerge.Server\ShotMerge.Server.csproj", "{88721874-6BEE-4710-ADAC-1964833FB5DF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShotMerge.Headless", "src\ShotMerge.Headless\ShotMerge.Headless.csproj", "{087E93E7-98B9-4336-A4DB-2EE41EEB668A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShotMerge.ImportTool", "src\ShotMerge.ImportTool\ShotMerge.ImportTool.csproj", "{189FB751-7C17-46C4-8D04-FA3CD8D67312}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C1527788-764E-4A02-82F8-1F29413CEEEA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C1527788-764E-4A02-82F8-1F29413CEEEA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C1527788-764E-4A02-82F8-1F29413CEEEA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C1527788-764E-4A02-82F8-1F29413CEEEA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AA085BEB-7D4A-4EC8-916D-90F5E57FC1E7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA085BEB-7D4A-4EC8-916D-90F5E57FC1E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AA085BEB-7D4A-4EC8-916D-90F5E57FC1E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AA085BEB-7D4A-4EC8-916D-90F5E57FC1E7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7B68098B-8BA1-425E-AA98-23D531481E72}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7B68098B-8BA1-425E-AA98-23D531481E72}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7B68098B-8BA1-425E-AA98-23D531481E72}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7B68098B-8BA1-425E-AA98-23D531481E72}.Release|Any CPU.Build.0 = Release|Any CPU
+		{88721874-6BEE-4710-ADAC-1964833FB5DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88721874-6BEE-4710-ADAC-1964833FB5DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88721874-6BEE-4710-ADAC-1964833FB5DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88721874-6BEE-4710-ADAC-1964833FB5DF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{087E93E7-98B9-4336-A4DB-2EE41EEB668A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{087E93E7-98B9-4336-A4DB-2EE41EEB668A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{087E93E7-98B9-4336-A4DB-2EE41EEB668A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{087E93E7-98B9-4336-A4DB-2EE41EEB668A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{189FB751-7C17-46C4-8D04-FA3CD8D67312}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{189FB751-7C17-46C4-8D04-FA3CD8D67312}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{189FB751-7C17-46C4-8D04-FA3CD8D67312}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{189FB751-7C17-46C4-8D04-FA3CD8D67312}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{C1527788-764E-4A02-82F8-1F29413CEEEA} = {6D8C5AFE-4D7B-4E2C-9185-43CC86860798}
+		{AA085BEB-7D4A-4EC8-916D-90F5E57FC1E7} = {6D8C5AFE-4D7B-4E2C-9185-43CC86860798}
+		{7B68098B-8BA1-425E-AA98-23D531481E72} = {6D8C5AFE-4D7B-4E2C-9185-43CC86860798}
+		{88721874-6BEE-4710-ADAC-1964833FB5DF} = {6D8C5AFE-4D7B-4E2C-9185-43CC86860798}
+		{087E93E7-98B9-4336-A4DB-2EE41EEB668A} = {6D8C5AFE-4D7B-4E2C-9185-43CC86860798}
+		{189FB751-7C17-46C4-8D04-FA3CD8D67312} = {6D8C5AFE-4D7B-4E2C-9185-43CC86860798}
+	EndGlobalSection
+EndGlobal

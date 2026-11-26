@@ -1,0 +1,11 @@
+{
+  "name": "ShotMerge",
+  "author": "guo",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["screenshot", "sync", "utility"],
+    "description": "跨设备 Steam 未压缩截图同步（次要机端）。",
+    "image": ""
+  }
+}

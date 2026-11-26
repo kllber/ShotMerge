@@ -1,0 +1,23 @@
+.tools/
+.sandbox/
+config/
+data/
+logs/
+bin/
+obj/
+node_modules/
+dist/
+*.user
+.vs/
+.idea/
+*.part
+
+# 用户个人目录：不属于项目，禁止读取/打包/提交
+个人存档AI不要读取此文件夹内容/
+
+# 内部交接文档：包含本机路径/测试数据，不进入公开仓库
+维护约定.md
+
+# Windows 发布产物（由 dotnet publish 生成）
+primary-dotnet/publish/
+secondary-windows/publish/

@@ -1,0 +1,24 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ShotMerge.Secondary.ImagePreviewWindow"
+        Title="本机照片预览"
+        Width="1000" Height="720"
+        MinWidth="500" MinHeight="400"
+        Background="#0B0D12"
+        Opened="OnOpened"
+        Closed="OnClosed">
+  <Grid RowDefinitions="*,Auto">
+    <Border Grid.Row="0" Margin="16,16,16,0" Background="#111419" CornerRadius="10">
+      <Grid>
+        <Image x:Name="PreviewImage" Stretch="Uniform" Margin="8" />
+        <TextBlock x:Name="PreviewError" Text="" Foreground="#FF8C8C"
+                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="16,12,16,14">
+      <TextBlock x:Name="PreviewName" Text="" FontSize="12" Foreground="#8A93A3"
+                 VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+      <Button Grid.Column="1" Classes="chip" Content="关闭" Click="OnClose" />
+    </Grid>
+  </Grid>
+</Window>

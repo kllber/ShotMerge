@@ -1,0 +1,1025 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ShotMerge.App.TutorialWindow"
+        Title="ShotMerge 使用教程"
+        Width="1180" Height="780"
+        MinWidth="960" MinHeight="640"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Background="#0E1014"
+        KeyDown="OnWindowKeyDown">
+  <Window.Styles>
+    <Style Selector="Button.toc">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#8A93A3" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="12,10" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="Button.toc:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#1D222B" />
+    </Style>
+    <Style Selector="Button.toc.active">
+      <Setter Property="Background" Value="#1E2A44" />
+      <Setter Property="Foreground" Value="#DCE7FF" />
+    </Style>
+    <Style Selector="Button.toc.group">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#C6D2E4" />
+      <Setter Property="Margin" Value="0,8,0,0" />
+    </Style>
+    <Style Selector="Button.toc.sub">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Padding" Value="12,8,12,8" />
+      <Setter Property="Margin" Value="14,0,0,0" />
+      <Setter Property="Foreground" Value="#7E899B" />
+    </Style>
+    <Style Selector="TextBlock.h2">
+      <Setter Property="FontSize" Value="23" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="#F2F5FA" />
+      <Setter Property="Margin" Value="0,10,0,2" />
+    </Style>
+    <Style Selector="TextBlock.h3">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#DCE7FF" />
+    </Style>
+    <Style Selector="TextBlock.body">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Foreground" Value="#AEB7C6" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="LineHeight" Value="21" />
+    </Style>
+    <Style Selector="Border.callout">
+      <Setter Property="Background" Value="#211B13" />
+      <Setter Property="BorderBrush" Value="#4B3A22" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="14" />
+    </Style>
+    <Style Selector="Border.note">
+      <Setter Property="Background" Value="#111A26" />
+      <Setter Property="BorderBrush" Value="#2C405C" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="13,11" />
+    </Style>
+    <Style Selector="TextBlock.noteText">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="#BFD0E8" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="LineHeight" Value="19" />
+    </Style>
+    <Style Selector="Border.stepNo">
+      <Setter Property="Width" Value="28" />
+      <Setter Property="Height" Value="28" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Background" Value="#24344F" />
+      <Setter Property="Margin" Value="0,1,12,0" />
+    </Style>
+  </Window.Styles>
+
+  <Grid ColumnDefinitions="250,*">
+    <!-- 目录 -->
+    <Border Grid.Column="0" Background="#111419" BorderBrush="#20252E" BorderThickness="0,0,1,0">
+      <Grid RowDefinitions="Auto,*,Auto" Margin="20">
+        <StackPanel Grid.Row="0" Spacing="12">
+          <StackPanel Orientation="Horizontal" Spacing="11">
+            <Border Width="38" Height="38" CornerRadius="11" ClipToBounds="True" Background="#0B0D12">
+              <Image Source="avares://ShotMerge.App/Assets/app-icon-logo-ui.png" Stretch="Uniform"
+                     Width="42" Height="42" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <StackPanel VerticalAlignment="Center" Spacing="1">
+              <TextBlock Text="使用教程" FontSize="16" FontWeight="SemiBold" Foreground="#EDF1F8" />
+              <TextBlock Text="从多台设备，到一个相册" FontSize="10" Foreground="#7C8595" />
+            </StackPanel>
+          </StackPanel>
+          <Border Height="1" Background="#20252E" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" Margin="0,20,0,0"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto">
+          <StackPanel Spacing="4">
+            <Button x:Name="TocWelcome" Classes="toc group active" Tag="SecWelcome"
+                    Content="01   本软件简介" Click="OnTocClick" />
+            <Button x:Name="TocVersions" Classes="toc group" Tag="SecVersions"
+                    Content="02   本软件版本区别" Click="OnTocClick" />
+            <Button x:Name="TocBasics" Classes="toc group" Tag="SecBasics"
+                    Content="03   基础使用教程" Click="OnTocClick" />
+            <Button x:Name="TocNewUser" Classes="toc sub" Tag="SecNewUser"
+                    Content="新用户/老用户" Click="OnTocClick" />
+            <Button x:Name="TocCase1" Classes="toc sub" Tag="SecCase1"
+                    Content="情况1：如已开外部副本" Click="OnTocClick" />
+            <Button x:Name="TocCase2" Classes="toc sub" Tag="SecCase2"
+                    Content="情况2：如未开启外部副本" Click="OnTocClick" />
+            <Button x:Name="TocFull" Classes="toc group" Tag="SecFull"
+                    Content="04   全功能使用教程" Click="OnTocClick" />
+            <Button x:Name="TocInterop" Classes="toc sub" Tag="SecInterop"
+                    Content="主次版本“联动”" Click="OnTocClick" />
+            <Button x:Name="TocLan" Classes="toc sub" Tag="SecLan"
+                    Content="主要机器版本开启局域网" Click="OnTocClick" />
+            <Button x:Name="TocSecondaryInstall" Classes="toc sub" Tag="SecSecondaryInstall"
+                    Content="次要机器SteamOS版本安装方法" FontSize="11" Click="OnTocClick" />
+            <Button x:Name="TocSecondaryUsage" Classes="toc sub" Tag="SecSecondaryUsage"
+                    Content="次要机器SteamOS版本使用方法" FontSize="11" Click="OnTocClick" />
+            <Button x:Name="TocSecondaryWindowsInstall" Classes="toc sub" Tag="SecSecondaryWindowsInstall"
+                    Content="次要机器Windows版本安装方法" FontSize="11" Click="OnTocClick" />
+            <Button x:Name="TocSecondaryWindowsUsage" Classes="toc sub" Tag="SecSecondaryWindowsUsage"
+                    Content="次要机器Windows版本使用方法" FontSize="11" Click="OnTocClick" />
+            <Button x:Name="TocHistory" Classes="toc group" Tag="SecHistory"
+                    Content="05   旧图迁移方法" Click="OnTocClick" />
+            <Button x:Name="TocFaq" Classes="toc group" Tag="SecFaq"
+                    Content="06   常见问题解答" Click="OnTocClick" />
+          </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Spacing="10">
+          <Border Height="1" Background="#20252E" />
+          <TextBlock Text="教程不会阻塞主界面，可以边看边操作。" FontSize="11"
+                     Foreground="#6F7A8C" TextWrapping="Wrap" />
+          <TextBlock Text="点击左侧目录切换教程；右侧只显示当前这一页。" FontSize="11"
+                     Foreground="#6F7A8C" TextWrapping="Wrap" />
+          <Button Classes="chip" Content="关闭教程" Click="OnClose" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- 内容 -->
+    <Grid Grid.Column="1" RowDefinitions="*,Auto">
+      <ScrollViewer x:Name="ContentScroll" Grid.Row="0"
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="840" Margin="34,28,34,26" Spacing="18">
+
+          <!-- 01 欢迎：头图 + 简介 -->
+          <StackPanel x:Name="SecWelcome" Spacing="18">
+          <Border Classes="card" Padding="26">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="12">
+                <TextBlock Text="ShotMerge 使用教程" FontSize="30" FontWeight="Bold"
+                           Foreground="#F2F5FA" />
+                <TextBlock Classes="body"
+                           Text="把所有设备上的 Steam 截图，收进一个完整、按游戏整理、不会覆盖的相册。" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Border Background="#1E2A44" CornerRadius="12" Padding="10,5">
+                    <TextBlock Text="主要机器 = 汇聚点" FontSize="11" Foreground="#DCE7FF" />
+                  </Border>
+                  <Border Background="#1B1F27" CornerRadius="12" Padding="10,5">
+                    <TextBlock Text="次要机 = 上传端" FontSize="11" Foreground="#9AA4B4" />
+                  </Border>
+                  <Border Background="#1B1F27" CornerRadius="12" Padding="10,5">
+                    <TextBlock Text="原图不改名、不覆盖" FontSize="11" Foreground="#9AA4B4" />
+                  </Border>
+                </StackPanel>
+              </StackPanel>
+
+              <Border Grid.Column="1" Width="260" Background="#10151C"
+                      BorderBrush="#2A3140" BorderThickness="1" CornerRadius="14"
+                      Padding="16" Margin="20,0,0,0">
+                <StackPanel Spacing="9">
+                  <TextBlock Text="设备一多，截图就散了" FontSize="11" Foreground="#6F7A8C" />
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <Border Background="#1B1F27" CornerRadius="8" Padding="8,5">
+                      <TextBlock Text="Windows A" FontSize="10" Foreground="#D6DCE8" />
+                    </Border>
+                    <Border Background="#1B1F27" CornerRadius="8" Padding="8,5">
+                      <TextBlock Text="Windows B" FontSize="10" Foreground="#D6DCE8" />
+                    </Border>
+                    <Border Background="#1B1F27" CornerRadius="8" Padding="8,5">
+                      <TextBlock Text="SteamOS" FontSize="10" Foreground="#D6DCE8" />
+                    </Border>
+                  </StackPanel>
+                  <TextBlock Text="↓  统一汇总" FontSize="11" Foreground="#4C8DFF" />
+                  <Border Background="#1E2A44" CornerRadius="10" Padding="10,8">
+                    <TextBlock Text="主要机器 · 一个完整相册" FontSize="12" Foreground="#DCE7FF" />
+                  </Border>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </Border>
+
+          <!-- 01 欢迎 -->
+          <StackPanel Spacing="10">
+            <TextBlock Text="01  本软件简介" Classes="h2" />
+            <TextBlock Classes="body"
+                       Text="本软件的核心目标，是解决用户在拥有多台游戏设备或多台电脑运行 Steam 游戏时，游戏截图保存后难以统一管理的困境。" />
+            <TextBlock Classes="body"
+                       Text="例如：你有 Windows 电脑 A、Windows 电脑 B、SteamOS 掌机三台设备。上午在电脑 A 玩了游戏，下午又在掌机上玩同一款游戏，并且都截了图。截图就散在两台设备里，时间线断了，手动合并还容易重名。" />
+            <Border Classes="callout">
+              <StackPanel Spacing="6">
+                <TextBlock Text="为什么不用 Steam 云？" Classes="h3" />
+                <TextBlock Classes="body"
+                           Text="Steam 云上传的是高度压缩图，失真明显；空间有限、容易出问题；上传日期还是“点击上传的时间”，不是截图时间，排序会乱。ShotMerge 管理的是 Steam 的未压缩外部副本。" />
+              </StackPanel>
+            </Border>
+            <StackPanel Spacing="4" Margin="0,24,0,8">
+              <TextBlock Text="因为本软件信息量比较杂糅，"
+                         FontSize="22" FontWeight="SemiBold" Foreground="#FF5B5B"
+                         TextWrapping="Wrap" />
+              <TextBlock Text="使用前请按正常顺序预览本教程的所有章节。"
+                         FontSize="22" FontWeight="SemiBold" Foreground="#FF5B5B"
+                         TextWrapping="Wrap" />
+            </StackPanel>
+          </StackPanel>
+          </StackPanel>
+
+          <!-- 02 两个版本 -->
+          <StackPanel x:Name="SecVersions" IsVisible="False" Spacing="16">
+            <TextBlock Text="02  本软件版本区别" Classes="h2" />
+            <TextBlock Classes="body"
+                       Text="本软件分为“主要机器版本”和“次要机器版本”。你能看到本教程，说明你当前安装的是主要机器版本。" />
+            <Grid ColumnDefinitions="*,*">
+              <Border Classes="card" Padding="18">
+                <StackPanel Spacing="8">
+                  <TextBlock Text="主要机器版本（完整版）" Classes="h3" />
+                  <TextBlock Classes="body" Text="负责接收、整理所有 Steam 截图，也负责监听本机截图。" />
+                  <TextBlock Classes="body" Text="最终相册、设备连接、传输记录都在这里。" />
+                  <Border Background="#13261B" CornerRadius="9" Padding="9">
+                    <TextBlock Text="找图片，认准主要机器。" FontSize="12" Foreground="#8BE0A8" />
+                  </Border>
+                </StackPanel>
+              </Border>
+              <Border Grid.Column="1" Classes="card" Padding="18" Margin="12,0,0,0">
+                <StackPanel Spacing="8">
+                  <TextBlock Text="次要机器版本（简化版）" Classes="h3" />
+                  <TextBlock Classes="body" Text="只保留基础能力：监听截图、游戏退出后优先上传。" />
+                  <TextBlock Classes="body" Text="不整理截图、不做复杂操作，截图目录保持平铺。" />
+                  <Border Background="#1B1F27" CornerRadius="9" Padding="9">
+                    <TextBlock Text="负责把其他设备的新截图发送到主要设备上。" FontSize="12" Foreground="#9AA4B4" />
+                  </Border>
+                </StackPanel>
+              </Border>
+            </Grid>
+            <Border Background="#241717" BorderBrush="#5A2B2B" BorderThickness="1"
+                    CornerRadius="12" Padding="14">
+              <StackPanel Spacing="5">
+                <TextBlock Text="一台设备只能安装一个版本" FontSize="14" FontWeight="SemiBold"
+                           Foreground="#FF9B9B" />
+                <TextBlock Classes="body"
+                           Text="不要在同一台设备上同时运行两个版本，否则会出现重复监听、重复上传或端口冲突。" />
+              </StackPanel>
+            </Border>
+            <TextBlock Classes="body"
+                       Text="无论哪个版本，软件都不会破坏用户照片。主要机器版本会按文件名里的 AppID 分文件夹整理；即使整理过程出错，图片仍然留在设备里。" />
+          </StackPanel>
+
+          <!-- 03 基础使用教程 -->
+          <StackPanel x:Name="SecBasics" IsVisible="False" Spacing="16">
+            <TextBlock Text="03  基础使用教程" Classes="h2" />
+            <TextBlock Classes="body"
+                       Text="阅读完“新用户/老用户”小章节后，选择对应的基础流程。" />
+            <TextBlock Classes="body"
+                       Text="已有开启 Steam 外部副本的用户看“情况1”，还没有开启 Steam 外部副本或不知道这是什么功能的用户看“情况2”。" />
+          </StackPanel>
+
+          <!-- 03 新用户 / 老用户 -->
+          <StackPanel x:Name="SecNewUser" IsVisible="False" Spacing="16">
+            <TextBlock Text="新用户/老用户" Classes="h2" />
+            <TextBlock Classes="body"
+                       Text="如果您是新用户，请直接跳转到“情况1/情况2”的教程目录。" />
+            <TextBlock Classes="body"
+                       Text="如果您是老用户，且需要导入之前的“用户数据备份”以便继续使用。" />
+            <TextBlock Classes="body"
+                       Text="那么请到“设置 - 最底部 - 用户数据备份”中，点击“导入用户数据”，并选择您上个版本备份的“SM用户数据”文件。" />
+
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-basics-user-data.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="设置 → 最底部 → 用户数据备份 → 导入用户数据"
+                           FontSize="11" Foreground="#8A93A3" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+
+            <TextBlock Classes="body" Text="选择后您之前的数据配置都会恢复。" />
+            <Border Classes="note">
+              <TextBlock Classes="noteText"
+                         Text="注：单个文件“SM用户数据”（内部保持文件夹结构），包含设置、自定义封面、永不上传排除记录、索引/来源设备记录和 Data Protection 密钥；不包含截图原图和缩略图缓存。" />
+            </Border>
+          </StackPanel>
+
+          <!-- 情况一 -->
+          <StackPanel x:Name="SecCase1" IsVisible="False" Spacing="16">
+            <TextBlock Text="情况1：如已开外部副本" Classes="h2" />
+            <TextBlock Classes="body"
+                       Text="如果你之前在 Steam 设置里开启过“保存一份我的截图的外部副本”，直接按下面做。" />
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="1" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="在软件中定位外部副本根目录" Classes="h3" />
+                <TextBlock Classes="body" Text="打开“设置”，选择 Steam 外部副本的根目录，并手动勾选确认。" />
+              </StackPanel>
+            </Grid>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-basics-case1-root.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="设置 → 截图目录：选择外部副本根目录，并手动勾选确认"
+                           FontSize="11" Foreground="#8A93A3" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="2" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="点击右上角“整理历史截图”" Classes="h3" />
+                <TextBlock Classes="body" Text="软件会把本设备以前平铺的截图整理进“游戏名_AppID”子文件夹。整理只移动文件，不改原文件名。" />
+              </StackPanel>
+            </Grid>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-basics-case1-organize.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="相册 → 右上角“整理历史截图”"
+                           FontSize="11" Foreground="#8A93A3" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+            <Border Classes="note">
+              <StackPanel Spacing="4">
+                <TextBlock Classes="noteText"
+                           Text="注：在整理历史截图的过程中，可到本软件左侧的“传输”内查看进度。" />
+                <TextBlock Classes="noteText"
+                           Text="或者直接查看软件最底部的提示文字。" />
+              </StackPanel>
+            </Border>
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="3" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="以后正常玩游戏、截图" Classes="h3" />
+                <TextBlock Classes="body" Text="软件在后台运行；检测到当前游戏退出后，会检查外部副本根目录有没有未整理的新图，有就自动整理。" />
+              </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="4" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="在“连接”里接入次要机" Classes="h3" />
+                <TextBlock Classes="body" Text="次要机也要开启“保存一份我的截图的外部副本”。连接后，掌机的未压缩截图会传到主要机器，由主要机器统一整理。" />
+              </StackPanel>
+            </Grid>
+            <Border Classes="note">
+              <TextBlock Classes="noteText"
+                         Text="注：次要机相关详细教程请看“04 全功能使用教程”的内容。" />
+            </Border>
+            <Border Background="#13261B" BorderBrush="#28523A" BorderThickness="1"
+                    CornerRadius="12" Padding="14">
+              <TextBlock Text="主要机器上的“外部副本根目录”，就是你的完全体 Steam 游戏相册。"
+                         FontSize="13" Foreground="#8BE0A8" TextWrapping="Wrap" />
+            </Border>
+          </StackPanel>
+
+          <!-- 04 情况二 -->
+          <StackPanel x:Name="SecCase2" IsVisible="False" Spacing="16">
+            <TextBlock Text="情况2：如未开启外部副本" Classes="h2" />
+            <TextBlock Classes="body"
+                       Text="如果你之前没有开启过“保存一份我的截图的外部副本”，或者根本不知道有这个功能，需要先在 Steam 设置里开启。" />
+            <TextBlock Classes="body"
+                       Text="打开 Steam 设置 → 游戏中 → 找到“保存一份我的截图的外部副本”，开启并指定一个用于保存照片的电脑目录。" />
+
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-steam-settings.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="Steam 设置 → 游戏中 → 保存一份我的截图的外部副本 → 选择外部截图文件夹"
+                           FontSize="11" Foreground="#8A93A3" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+
+            <Border Classes="callout">
+              <StackPanel Spacing="5">
+                <TextBlock Text="为什么一定要开这个？" Classes="h3" />
+                <TextBlock Classes="body"
+                           Text="开启后，截图属于设备的外部文件夹，和 Steam 安装目录解耦，减少不必要错误；保存的副本才是无损图片。不开启时，Steam 保存的通常是压缩图。" />
+              </StackPanel>
+            </Border>
+
+            <Border Classes="note">
+              <TextBlock Classes="noteText"
+                         Text="注：完成上述内容后请返回“情况1：如已开启外部副本”，完成“情况1”后，再观看“04 全功能使用教程”。" />
+            </Border>
+          </StackPanel>
+
+          <!-- 04 全功能使用教程 -->
+          <StackPanel x:Name="SecFull" IsVisible="False" Spacing="16">
+            <TextBlock Text="04  全功能使用教程" Classes="h2" />
+            <TextBlock Classes="body"
+                       Text="通过前文的教程描述，用户应该对本软件有了大致的了解。只有“主要机器版本”和“次要机器版本”的本软件之间“联动”，才能发挥出它的最大优势。" />
+            <Border Classes="callout">
+              <StackPanel Spacing="5">
+                <TextBlock Text="注意版本号" Classes="h3" />
+                <TextBlock Classes="body"
+                           Text="“主要机器版本”和“次要机器版本”需要相同版本号才能进行“联动”。" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <!-- 04-1 主次版本联动 -->
+          <StackPanel x:Name="SecInterop" IsVisible="False" Spacing="16">
+            <TextBlock Text="主次版本“联动”" Classes="h2" />
+            <TextBlock Classes="body"
+                       Text="主要机器和次要机器需要使用相同版本、相同 Token，并且处在同一个局域网里，才能稳定联动。" />
+            <Border Background="#13261B" BorderBrush="#28523A" BorderThickness="1"
+                    CornerRadius="12" Padding="14">
+              <TextBlock Text="下一步：先在主要机器开启局域网访问，再安装次要机器版本并填写连接信息。"
+                         FontSize="13" Foreground="#8BE0A8" TextWrapping="Wrap" />
+            </Border>
+          </StackPanel>
+
+          <!-- 04-2 主要机器版本开启局域网 -->
+          <StackPanel x:Name="SecLan" IsVisible="False" Spacing="16">
+            <TextBlock Text="主要机器版本开启局域网" Classes="h2" />
+            <TextBlock Classes="body"
+                       Text="要实现“联动”，首先主要机器版本需要开启局域网访问；否则次要机器无法连接过来。" />
+            <Border Classes="callout">
+              <StackPanel Spacing="5">
+                <TextBlock Text="必须在同一个局域网" Classes="h3" />
+                <TextBlock Classes="body"
+                           Text="主要机器和次要机器需要在同一个局域网里。跨网段、公司网络隔离或路由器 AP 隔离都会导致连接失败。" />
+              </StackPanel>
+            </Border>
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="1" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="打开“连接”" Classes="h3" />
+                <TextBlock Classes="body" Text="在主要机器版本左侧点击“连接”。" />
+              </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="2" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="勾选“允许局域网访问”" Classes="h3" />
+                <TextBlock Classes="body" Text="在“局域网配置”中勾选“允许局域网访问（需要令牌）”。默认仅本机可访问，开启后同一局域网的设备才能连接。" />
+              </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="3" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="点击弹窗“立即重启”" Classes="h3" />
+                <TextBlock Classes="body" Text="保存后软件会提示需要重启，点击“立即重启”即可生效。重启不会改变截图目录和数据目录。" />
+              </StackPanel>
+            </Grid>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-lan.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="连接 → 局域网配置 → 勾选“允许局域网访问” → 立即重启"
+                           FontSize="11" Foreground="#8A93A3" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+            <Border Background="#13261B" BorderBrush="#28523A" BorderThickness="1"
+                    CornerRadius="12" Padding="14">
+              <TextBlock Text="重启后，主要机器版本就设置好局域网访问了。连接页会显示当前设备 IP，次要机填写这个地址。"
+                         FontSize="13" Foreground="#8BE0A8" TextWrapping="Wrap" />
+            </Border>
+          </StackPanel>
+
+          <StackPanel x:Name="SecSecondaryInstall" IsVisible="False" Spacing="16">
+            <TextBlock Text="次要机器SteamOS版本安装方法" Classes="h2" />
+            <TextBlock Classes="body"
+                       Text="此 SteamOS 版本仅支持安装了 Decky 插件商城的设备运行。" />
+            <TextBlock Classes="body"
+                       Text="Decky 的安装方法教程自行搜寻。" />
+            <StackPanel Spacing="3" Margin="0,2,0,0">
+              <TextBlock Classes="body" Text="Decky 官网：" />
+              <SelectableTextBlock Text="https://decky.xyz/" FontSize="12"
+                                   Foreground="#7FB2FF" TextWrapping="Wrap" />
+              <TextBlock Classes="body" Text="Decky GitHub 发布页：" />
+              <SelectableTextBlock Text="https://github.com/SteamDeckHomebrew/decky-loader/releases"
+                                   FontSize="12" Foreground="#7FB2FF" TextWrapping="Wrap" />
+            </StackPanel>
+            <Border Classes="note">
+              <TextBlock Classes="noteText"
+                         Text="注：尽管 Decky 的作者只维护官方版 SteamOS，也就是 Valve 发布、跑在 Steam Deck 掌机上的那个系统版本。但运行在其他掌机并使用第三方的类 SteamOS 设备，通常情况下也可以正常运行（例如 Bazzite、ChimeraOS 等）。但要注意系统和 Decky 的版本匹配。" />
+            </Border>
+
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="1" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="下载“次要机器SteamOS版本”本软件。" Classes="h3" />
+                <TextBlock Classes="body"
+                           Text="在运行 SteamOS 的机器上，在桌面模式用浏览器从本项目的 GitHub 链接下载安装包。" />
+                <TextBlock Text="次要机器SteamOS版本 GitHub 下载页：（后续作者补充）"
+                           FontSize="12" Foreground="#7FB2FF" TextWrapping="Wrap" />
+                <TextBlock Classes="body" Text="压缩包下载到你可以找到的目录位置，且不要解压。" />
+              </StackPanel>
+            </Grid>
+
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="2" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="打开 Decky 设置" Classes="h3" />
+                <TextBlock Classes="body" Text="在 SteamOS 右侧栏找到你安装的 Decky 商店，并打开右上角设置。" />
+              </StackPanel>
+            </Grid>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-decky-settings.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="Decky 设置入口" FontSize="11" Foreground="#8A93A3"
+                           TextWrapping="Wrap" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="3" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="打开 Decky 开发者模式" Classes="h3" />
+                <TextBlock Classes="body" Text="在 Decky 插件的设置里，打开“通用”中的“开发者模式”。" />
+              </StackPanel>
+            </Grid>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-decky-developer.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="Decky → 通用 → 开发者模式" FontSize="11" Foreground="#8A93A3"
+                           TextWrapping="Wrap" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="4" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="浏览文件并安装压缩包" Classes="h3" />
+                <TextBlock Classes="body" Text="打开左侧“开发者”选项，点击“浏览文件”，找到下载好的次要机器版本压缩包并安装。" />
+              </StackPanel>
+            </Grid>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-decky-browse.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="开发者 → 浏览文件" FontSize="11" Foreground="#8A93A3"
+                           TextWrapping="Wrap" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <StackPanel x:Name="SecSecondaryUsage" IsVisible="False" Spacing="16">
+            <TextBlock Text="次要机器SteamOS版本使用方法" Classes="h2" />
+            <TextBlock Classes="body"
+                       Text="在 Decky 已安装的插件目录找到本软件并点击进入。编译本教程时为测试期，软件名和图标后续可能会更改，请以最新版本为准。" />
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-decky-plugin-entry.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="Decky 插件目录中的 ShotMerge" FontSize="11" Foreground="#8A93A3"
+                           TextWrapping="Wrap" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+
+            <TextBlock Classes="body"
+                       Text="打开后会发现“A 控制面板入口”和“B 本机副本相册入口”。A 是设置和控制中心，负责连接、配置和操控软件；B 是本机的副本图片存储目录，可以方便浏览和删除保存在副本目录的截图。以后需要删除本机副本照片时，可以在这里快速处理，不需要切换到桌面模式。" />
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-decky-ab-entry.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="A 控制面板入口 / B 本机副本相册入口" FontSize="11" Foreground="#8A93A3"
+                           TextWrapping="Wrap" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="1" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="第一次先进入 A 做初始设置" Classes="h3" />
+                <TextBlock Classes="body" Text="进入后点击“连接主机”，把主要机器版本“连接 → 局域网配置”里的信息填入次要机。" />
+              </StackPanel>
+            </Grid>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-decky-connection.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="连接主机" FontSize="11" Foreground="#8A93A3"
+                           TextWrapping="Wrap" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="2" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="保存并测试连接" Classes="h3" />
+                <TextBlock Classes="body" Text="填完后点击“保存连接配置”，再点击“测试主机连接”确认可以连通。" />
+              </StackPanel>
+            </Grid>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-decky-test.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="保存并测试主机连接" FontSize="11" Foreground="#8A93A3"
+                           TextWrapping="Wrap" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="3" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="选择截图目录" Classes="h3" />
+                <TextBlock Classes="body" Text="进入“截图目录”，选择次要机上的 Steam 截图外部副本目录。如果不清楚什么是外部副本目录，或者之前没有设置过，请看“03 基础使用教程”的“情况2”。" />
+              </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="4" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="保存目录，开始自动上传" Classes="h3" />
+                <TextBlock Classes="body" Text="定位完外部副本目录后点击“保存截图目录”。软件就可以正常运行，并自动把目录中的新截图发送到主要机器，由主要机器统一整理收纳。" />
+              </StackPanel>
+            </Grid>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-decky-screenshot-dir.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="选择并保存截图目录" FontSize="11" Foreground="#8A93A3"
+                           TextWrapping="Wrap" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+            <Border Background="#13261B" BorderBrush="#28523A" BorderThickness="1"
+                    CornerRadius="12" Padding="14">
+              <TextBlock Text="完成以上设置后，主要机器版本就可以接收次要机上传的截图。"
+                         FontSize="13" Foreground="#8BE0A8" TextWrapping="Wrap" />
+            </Border>
+          </StackPanel>
+
+          <!-- 04-6 次要机器 Windows 版本安装 -->
+          <StackPanel x:Name="SecSecondaryWindowsInstall" IsVisible="False" Spacing="16">
+            <TextBlock Text="次要机器Windows版本安装方法" Classes="h2" />
+
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="1" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="下载“次要机器Windows版本”" Classes="h3" />
+                <TextBlock Classes="body"
+                           Text="次要机器Windows版本 GitHub 下载页：（后续作者补充）"
+                           FontSize="12" Foreground="#7FB2FF" TextWrapping="Wrap" />
+                <TextBlock Classes="body"
+                           Text="压缩包下载到你想安装本软件的目录位置，解压。" />
+              </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="2" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="删除遗留的压缩包" Classes="h3" />
+                <TextBlock Classes="body" Text="安装完成后删除下载遗留的压缩包即可。" />
+              </StackPanel>
+            </Grid>
+
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="3" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="安装完成" Classes="h3" />
+                <TextBlock Classes="body"
+                           Text="之后双击解压目录中的 ShotMerge.Secondary.exe 启动本软件。" />
+              </StackPanel>
+            </Grid>
+
+            <Border Classes="note">
+              <StackPanel Spacing="5">
+                <TextBlock Classes="noteText"
+                           Text="注：“次要机器版本”只能安装在没有下载“主要机器版本”的设备上。" />
+                <TextBlock Classes="noteText"
+                           Text="“主要机器版本”和“次要机器版本”不能同时存在！" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <!-- 04-7 次要机器 Windows 版本使用 -->
+          <StackPanel x:Name="SecSecondaryWindowsUsage" IsVisible="False" Spacing="16">
+            <TextBlock Text="次要机器Windows版本使用方法" Classes="h2" />
+
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="1" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="打开本软件" Classes="h3" />
+                <TextBlock Classes="body"
+                           Text="找到安装解压的目录位置，双击 ShotMerge.Secondary.exe 可执行文件，启动本软件。" />
+              </StackPanel>
+            </Grid>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-windows-install-folder.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="解压后的目录，双击 ShotMerge.Secondary.exe"
+                           FontSize="11" Foreground="#8A93A3" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="2" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="连接用户的主要机器设备" Classes="h3" />
+                <TextBlock Classes="body"
+                           Text="把主要机器版本里的“连接 → 局域网配置”里的信息填入本次次要机界面。" />
+                <TextBlock Classes="body"
+                           Text="点击“保存并连接”，可选择“测试连接”，检查连接是否正常。" />
+              </StackPanel>
+            </Grid>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-windows-connection.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="连接主机 → 保存并连接 → 测试连接"
+                           FontSize="11" Foreground="#8A93A3" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="3" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="设置次要机副本目录" Classes="h3" />
+                <TextBlock Classes="body"
+                           Text="进入“截图目录”，选择次要机上的 Steam 截图外部副本目录（如果不清楚什么是外部副本目录，或者之前没有设置过，请看“03 基础使用教程”的“情况2”）。" />
+                <TextBlock Classes="body" Text="不要忘了点击“保存设置”。" />
+              </StackPanel>
+            </Grid>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-windows-screenshot-dir.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="截图目录 → 选择目录 → 保存设置"
+                           FontSize="11" Foreground="#8A93A3" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+
+            <Border Background="#13261B" BorderBrush="#28523A" BorderThickness="1"
+                    CornerRadius="12" Padding="14">
+              <TextBlock Text="恭喜完成设置，以后在次要机器上玩游戏，游戏退出后本软件会自动把截图上传到主要机器的副本相册中，并由主要机器版本整理归纳。"
+                         FontSize="13" Foreground="#8BE0A8" TextWrapping="Wrap" />
+            </Border>
+          </StackPanel>
+
+          <!-- 05 历史截图工具 -->
+          <StackPanel x:Name="SecHistory" IsVisible="False" Spacing="16">
+            <TextBlock Text="05  旧图迁移方法" Classes="h2" />
+            <TextBlock Classes="body"
+                       Text="如用户在之前使用 Steam 时，没有在其设置开启“保存一份我的截图的外部副本”这个功能。" />
+            <TextBlock Classes="body"
+                       Text="且在用本软件后，又想把之前的 Steam 原生压缩截图一块“合并”到自己的外部副本目录中，并被本软件识别整理，让 Steam 游戏相册变得完整。" />
+            <Border Classes="callout">
+              <TextBlock Classes="body"
+                         Text="通俗讲就是——老照片合并到新照片的相册里，使自己的游戏相册完整。" />
+            </Border>
+            <TextBlock Classes="body"
+                       Text="这种操作本软件支持，但要使用自带的小工具转换之后才能被本软件识别。" />
+            <TextBlock Classes="body"
+                       Text="原因是 Steam 的原生截图的文件名格式为“时间戳+序号”，而本软件和 Steam 的“保存一份我的截图的外部副本”功能，保存、识别的截图文件名格式为“AppID+时间戳+序号”。" />
+            <TextBlock Classes="body"
+                       Text="因此需要有个小工具把老照片的名字转换成本软件可以识别的完全体名字。" />
+
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="1" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="找到你的原生 Steam 截图目录，并复制路径名" Classes="h3" />
+                <TextBlock Classes="body" Text="原生路径参考：" />
+                <Border Background="#141922" BorderBrush="#2A3140" BorderThickness="1"
+                        CornerRadius="10" Padding="12">
+                  <SelectableTextBlock Text="...\Steam\userdata\[你的Steam用户ID]\760\remote"
+                                       FontFamily="Consolas,monospace" FontSize="12"
+                                       Foreground="#DCE7FF" TextWrapping="Wrap" />
+                </Border>
+                <TextBlock Classes="body"
+                           Text="Steam 安装在哪个系统盘符，根目录就在哪。例如 Steam 安装在 D 盘，那么 D:\steam\userdata\[你的Steam用户ID]\760\remote。" />
+              </StackPanel>
+            </Grid>
+            <Border Classes="note">
+              <StackPanel Spacing="4">
+                <TextBlock Classes="noteText"
+                           Text="注：不要多一级，也不要少一级，目录结尾必须是 remote。" />
+                <TextBlock Classes="noteText"
+                           Text="注：自己 SteamID 不知道在互联网搜索如何查询。" />
+              </StackPanel>
+            </Border>
+            <TextBlock Classes="body"
+                       Text="也可以在 Steam 截图详情里右键选择“显示本地磁盘中的截图”，再退回两级目录。" />
+            <TextBlock Classes="body" Text="下图圈起来的就是 Steam 原生截图目录。" />
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-history-steam-menu.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="Steam 截图详情 → 显示本地磁盘中的截图 / 管理录像及截图"
+                           FontSize="11" Foreground="#8A93A3" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-history-remote-path.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="路径结尾必须是 …\Steam\userdata\[你的Steam用户ID]\760\remote"
+                           FontSize="11" Foreground="#8A93A3" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="2" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="打开本软件的“工具”并点击“打开转换工具”" Classes="h3" />
+                <TextBlock Classes="body" Text="左侧导航 → 工具 → 打开转换工具。工具在独立窗口中运行，关闭主软件不会关闭已打开的工具。" />
+              </StackPanel>
+            </Grid>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-history-tools.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="工具 → 打开转换工具" FontSize="11" Foreground="#8A93A3"
+                           TextWrapping="Wrap" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="3" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="在出现的小工具窗口粘贴或输入步骤 1 的路径。" Classes="h3" />
+                <TextBlock Classes="body" Text="输入后按键盘回车按键。" />
+              </StackPanel>
+            </Grid>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-history-console-path.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="粘贴 remote 路径并按回车" FontSize="11" Foreground="#8A93A3"
+                           TextWrapping="Wrap" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="4" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="检查是否有误" Classes="h3" />
+                <TextBlock Classes="body" Text="无误按键盘 Y 后再按回车，等待运行结束。" />
+              </StackPanel>
+            </Grid>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-history-console-summary.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="检查识别数量并确认继续" FontSize="11" Foreground="#8A93A3"
+                           TextWrapping="Wrap" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+            <Border Classes="note">
+              <TextBlock Classes="noteText"
+                         Text="注：如此步骤显示错误或未识别到，就说明复制的目录错误或者 Steam 更新了截图命名方式。后者可在本项目 GitHub 发布页反馈。" />
+            </Border>
+
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="5" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="移动照片" Classes="h3" />
+                <TextBlock Classes="body" Text="把设备桌面新生成的“图片转化”文件夹里的图片，移动到用户的截图副本的根目录中。" />
+              </StackPanel>
+            </Grid>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-history-files.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="左侧：外部副本根目录；右侧：桌面生成的“图片转化”文件夹"
+                           FontSize="11" Foreground="#8A93A3" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+            <Border Classes="note">
+              <StackPanel Spacing="4">
+                <TextBlock Classes="noteText"
+                           Text="注：不需要担心会有低质量重复或其他问题的照片进入你的目录。如有，软件会自动根据名称和图片质量判断辨别，并把压缩后的重复照片放入桌面新建的“ShotMerge_重复压缩截图”文件夹，或者在副本根目录新建“_冲突”或“_重复”文件夹，并把问题图片放入。" />
+                <TextBlock Classes="noteText" Text="以及，本软件永远不会自动删除用户的照片。" />
+              </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">
+              <Border Classes="stepNo"><TextBlock Text="6" Foreground="#DCE7FF"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="在本软件中点击“整理历史截图”按钮" Classes="h3" />
+              </StackPanel>
+            </Grid>
+            <Border Background="#10151C" BorderBrush="#2A3140" BorderThickness="1"
+                    CornerRadius="14" Padding="10">
+              <StackPanel Spacing="8">
+                <Image Source="avares://ShotMerge.App/Assets/tutorial-history-organize.png"
+                       Stretch="Uniform" MaxWidth="760" HorizontalAlignment="Center" />
+                <TextBlock Text="相册 → 右上角“整理历史截图”" FontSize="11" Foreground="#8A93A3"
+                           TextWrapping="Wrap" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Border>
+            <TextBlock Classes="body"
+                       Text="点击后可在软件左侧“传输”栏或软件底部的文本查看当前整理进度。" />
+            <TextBlock Classes="body"
+                       Text="如在其他设备上有类似的上述旧照片，可传输到本设备上，使用本软件转化。" />
+          </StackPanel>
+
+          <!-- 06 FAQ -->
+          <StackPanel x:Name="SecFaq" IsVisible="False" Spacing="16">
+            <TextBlock Text="06  常见问题解答" Classes="h2" />
+            <Border Classes="card" Padding="18">
+              <StackPanel Spacing="6">
+                <TextBlock Text="问：自定义游戏封面会改变截图目录吗？" Classes="h3" />
+                <TextBlock Classes="body"
+                           Text="不会。自定义封面只保存在软件安装目录的 data/covers 中，不会污染 Steam 截图目录，也不会改原图。" />
+              </StackPanel>
+            </Border>
+            <Border Classes="card" Padding="18">
+              <StackPanel Spacing="6">
+                <TextBlock Text="问：在软件里重命名游戏会改变外部副本目录吗？" Classes="h3" />
+                <TextBlock Classes="body"
+                           Text="会改对应子文件夹的名称，例如从“XXX_AppID”改成“YYY_AppID”；但 AppID 保留，软件仍按 AppID 识别游戏，不影响后续导入。" />
+              </StackPanel>
+            </Border>
+            <Border Classes="card" Padding="18">
+              <StackPanel Spacing="6">
+                <TextBlock Text="问：旧截图一定要用工具转换吗？" Classes="h3" />
+                <TextBlock Classes="body"
+                           Text="如果旧图没有 AppID 前缀，建议用工具转换后再整理，否则相册无法把图片归到正确游戏。工具生成的命名就是“AppID_时间戳_序号”。" />
+              </StackPanel>
+            </Border>
+            <Border Classes="card" Padding="18">
+              <StackPanel Spacing="6">
+                <TextBlock Text="问：我在主要机器删除了次要机传来的图片，为什么次要机又发了一次？" Classes="h3" />
+                <TextBlock Classes="body"
+                           Text="这是次要版本为防止上传过程中出错而做的纠正机制。可以在次要版本中打开“本机副本相册管理”，在那里删除不想要的图片；删除后未压缩的原始副本会被删除，软件也不会再传输它。" />
+                <TextBlock Classes="body"
+                           Text="同时也可以在主要机器版本的软件中，鼠标右键点击图片/截图，选择“删除本照片并向次要机提示永不上传此照片”。主要机器会记住并同步这条排除记录。" />
+              </StackPanel>
+            </Border>
+            <Border Classes="callout">
+              <StackPanel Spacing="5">
+                <TextBlock Text="小提示" Classes="h3" />
+                <TextBlock Classes="body"
+                           Text="相册只统计有效游戏文件夹第一层的支持图片；根目录、_重复、_冲突、嵌套目录和其他 HDR 格式不会计入，状态栏会提示未计入数量。" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- 底部操作 -->
+      <Border Grid.Row="1" Background="#111419" BorderBrush="#20252E" BorderThickness="0,1,0,0"
+              Padding="24,14">
+        <Grid ColumnDefinitions="*,Auto">
+          <CheckBox x:Name="DontShowAgainCheck" Content="下次打开不再显示"
+                    Foreground="#8A93A3" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+            <Button Classes="chip" Content="关闭" Click="OnClose" />
+            <Button Classes="primary" Content="开始使用" Click="OnStart" />
+          </StackPanel>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

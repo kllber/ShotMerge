@@ -1,0 +1,334 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:ShotMerge.Secondary"
+        x:Class="ShotMerge.Secondary.MainWindow"
+        Title="ShotMerge 次要机"
+        Width="980" Height="700"
+        MinWidth="820" MinHeight="560"
+        Background="#0B0D12"
+        Closing="OnClosing"
+        Opened="OnOpened">
+  <Grid ColumnDefinitions="210,*">
+    <Border Background="#111419" BorderBrush="#20252E" BorderThickness="0,0,1,0">
+      <Grid RowDefinitions="Auto,*,Auto" Margin="16,20,16,16">
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="9">
+          <Border Width="34" Height="34" CornerRadius="9" ClipToBounds="True" Background="#0B0D12">
+            <Image Source="avares://ShotMerge.Secondary/Assets/app-icon-logo-ui.png"
+                   Stretch="Uniform" Width="38" Height="38"
+                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <StackPanel VerticalAlignment="Center" Spacing="1">
+            <TextBlock Text="ShotMerge" FontSize="16" FontWeight="SemiBold" Foreground="#EDF1F8" />
+            <TextBlock Text="Windows 次要机" FontSize="10" Foreground="#7C8595" />
+          </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Margin="0,24,0,0" Spacing="5">
+          <Button x:Name="NavOverview" Classes="nav active" Content="概览" Click="OnNavOverview" />
+          <Button x:Name="NavConnection" Classes="nav" Content="连接主机" Click="OnNavConnection" />
+          <Button x:Name="NavRoot" Classes="nav" Content="截图目录" Click="OnNavRoot" />
+          <Button x:Name="NavSync" Classes="nav" Content="同步与上传" Click="OnNavSync" />
+          <Button x:Name="NavAlbum" Classes="nav" Content="本机相册" Click="OnNavAlbum" />
+          <Button x:Name="NavSettings" Classes="nav" Content="设置" Click="OnNavSettings" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Spacing="9">
+          <Border Background="#15181E" BorderBrush="#232833" BorderThickness="1"
+                  CornerRadius="10" Padding="11">
+            <StackPanel Spacing="4">
+              <TextBlock Text="本机状态" FontSize="10" Foreground="#6F7A8C" />
+              <TextBlock x:Name="SidebarStatusText" Text="未配置" FontSize="12"
+                         Foreground="#D6DCE8" TextWrapping="Wrap" />
+              <TextBlock x:Name="SidebarQueueText" Text="待上传 0" FontSize="10"
+                         Foreground="#8A93A3" />
+              <TextBlock x:Name="SidebarGameText" Text="未检测到运行中的游戏" FontSize="10"
+                         Foreground="#8A93A3" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+          <TextBlock Text="伴生软件 · 只负责上传" FontSize="10" Foreground="#6F7A8C"
+                     HorizontalAlignment="Center" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="28,22,28,18">
+      <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="4">
+          <TextBlock x:Name="PageTitle" Text="概览" Classes="h1" />
+          <TextBlock x:Name="PageSubtitle" Text="把本机截图上传到主要机器版本"
+                     Classes="muted" />
+        </StackPanel>
+        <Border Grid.Column="1" Background="#15181E" BorderBrush="#232833"
+                BorderThickness="1" CornerRadius="10" Padding="10,6"
+                VerticalAlignment="Center">
+          <TextBlock x:Name="TopStatusText" Text="未配置" FontSize="11"
+                     Foreground="#B8C2D2" />
+        </Border>
+      </Grid>
+
+      <Grid Grid.Row="1" Margin="0,18,0,0">
+        <!-- 概览 -->
+        <ScrollViewer x:Name="OverviewView" VerticalScrollBarVisibility="Auto">
+          <StackPanel Spacing="14">
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Text="次端状态" Classes="section" />
+                <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                      VerticalAlignment="Center">
+                  <TextBlock Grid.Row="0" Text="主机" Foreground="#8A93A3" FontSize="12" Margin="0,0,0,7" />
+                  <TextBlock Grid.Row="0" Grid.Column="1" x:Name="OverviewHostText" Foreground="#D6DCE8" FontSize="12" Margin="0,0,0,7" />
+                  <TextBlock Grid.Row="1" Text="设备名" Foreground="#8A93A3" FontSize="12" Margin="0,0,0,7" />
+                  <TextBlock Grid.Row="1" Grid.Column="1" x:Name="OverviewDeviceText" Foreground="#D6DCE8" FontSize="12" Margin="0,0,0,7" />
+                  <TextBlock Grid.Row="2" Text="截图目录" Foreground="#8A93A3" FontSize="12" Margin="0,0,0,7" />
+                  <TextBlock Grid.Row="2" Grid.Column="1" x:Name="OverviewRootText" Foreground="#D6DCE8" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,7" />
+                  <TextBlock Grid.Row="3" Text="正在运行" Foreground="#8A93A3" FontSize="12" Margin="0,0,0,7" />
+                  <TextBlock Grid.Row="3" Grid.Column="1" x:Name="OverviewRunningText" Foreground="#9FD7FF" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,7" />
+                  <TextBlock Grid.Row="4" Text="等待游戏退出" Foreground="#8A93A3" FontSize="12" />
+                  <TextBlock Grid.Row="4" Grid.Column="1" x:Name="OverviewWaitingText" Foreground="#D6DCE8" FontSize="12" TextWrapping="Wrap" />
+                </Grid>
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+              <StackPanel Spacing="9">
+                <TextBlock Text="上传统计" Classes="section" />
+                <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="Auto,Auto">
+                  <StackPanel Grid.Row="0" Grid.Column="0" Spacing="2">
+                    <TextBlock x:Name="OverviewPendingText" Text="0" FontSize="22" Foreground="#F2F5FA" />
+                    <TextBlock Text="待上传" Classes="muted" />
+                  </StackPanel>
+                  <StackPanel Grid.Row="0" Grid.Column="1" Spacing="2">
+                    <TextBlock x:Name="OverviewUploadedText" Text="0" FontSize="22" Foreground="#7FD3A4" />
+                    <TextBlock Text="本次已上传" Classes="muted" />
+                  </StackPanel>
+                  <StackPanel Grid.Row="0" Grid.Column="2" Spacing="2">
+                    <TextBlock x:Name="OverviewConflictText" Text="0" FontSize="22" Foreground="#FFCE73" />
+                    <TextBlock Text="冲突" Classes="muted" />
+                  </StackPanel>
+                  <StackPanel Grid.Row="0" Grid.Column="3" Spacing="2">
+                    <TextBlock x:Name="OverviewFailedText" Text="0" FontSize="22" Foreground="#FF8C8C" />
+                    <TextBlock Text="失败" Classes="muted" />
+                  </StackPanel>
+                  <StackPanel Grid.Row="1" Grid.Column="0" Spacing="2" Margin="0,12,0,0">
+                    <TextBlock x:Name="OverviewHostMissingText" Text="0" FontSize="18" Foreground="#C9B7FF" />
+                    <TextBlock Text="主机缺失" Classes="muted" />
+                  </StackPanel>
+                  <StackPanel Grid.Row="1" Grid.Column="1" Spacing="2" Margin="0,12,0,0">
+                    <TextBlock x:Name="OverviewExcludedText" Text="0" FontSize="18" Foreground="#9AA4B4" />
+                    <TextBlock Text="已排除" Classes="muted" />
+                  </StackPanel>
+                  <StackPanel Grid.Row="1" Grid.Column="2" Spacing="2" Margin="0,12,0,0">
+                    <TextBlock x:Name="OverviewInvalidText" Text="0" FontSize="18" Foreground="#D6DCE8" />
+                    <TextBlock Text="无效" Classes="muted" />
+                  </StackPanel>
+                  <StackPanel Grid.Row="1" Grid.Column="3" Spacing="2" Margin="0,12,0,0">
+                    <TextBlock x:Name="OverviewQueueText" Text="0" FontSize="18" Foreground="#D6DCE8" />
+                    <TextBlock Text="队列中" Classes="muted" />
+                  </StackPanel>
+                </Grid>
+                <TextBlock x:Name="OverviewHistoryText" Text="" Classes="muted" />
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Text="当前任务" Classes="section" />
+                <TextBlock x:Name="OverviewCurrentText" Text="空闲" FontSize="12" Foreground="#B8C2D2" TextWrapping="Wrap" />
+                <TextBlock x:Name="OverviewErrorText" Text="" FontSize="11" Foreground="#FF8C8C" TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button x:Name="PauseButton" Classes="primary" Content="暂停上传" Click="OnPause" />
+                  <Button Classes="chip" Content="扫描截图" Click="OnScan" />
+                  <Button Classes="chip" Content="立即上传" Click="OnManualUpload" />
+                  <Button Classes="chip" Content="测试连接" Click="OnTestConnection" />
+                </StackPanel>
+                <TextBlock x:Name="OverviewActionStatusText" Text="" FontSize="11"
+                           Foreground="#9FD7FF" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- 连接主机 -->
+        <ScrollViewer x:Name="ConnectionView" IsVisible="False" VerticalScrollBarVisibility="Auto">
+          <StackPanel Spacing="14">
+            <Border Classes="card">
+              <StackPanel Spacing="11">
+                <TextBlock Text="主要机器版本连接" Classes="section" />
+                <TextBlock Text="填写安装了主要机器版本的电脑局域网 IP、端口和相同访问令牌。"
+                           Classes="muted" TextWrapping="Wrap" />
+                <TextBlock Text="测试连接只验证主机、端口和访问令牌；截图目录可以稍后在“截图目录”页设置。"
+                           Classes="muted" TextWrapping="Wrap" />
+                <Grid ColumnDefinitions="105,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                  <TextBlock Grid.Row="0" Text="主机 IP" FontSize="12" Foreground="#8A93A3" Margin="0,0,0,8" VerticalAlignment="Center" />
+                  <TextBox Grid.Row="0" Grid.Column="1" x:Name="HostBox" Watermark="例如 192.168.3.250" Margin="0,0,0,8" />
+                  <TextBlock Grid.Row="1" Text="端口" FontSize="12" Foreground="#8A93A3" Margin="0,0,0,8" VerticalAlignment="Center" />
+                  <TextBox Grid.Row="1" Grid.Column="1" x:Name="PortBox" Watermark="8765" Margin="0,0,0,8" />
+                  <TextBlock Grid.Row="2" Text="访问令牌" FontSize="12" Foreground="#8A93A3" Margin="0,0,0,8" VerticalAlignment="Center" />
+                  <TextBox Grid.Row="2" Grid.Column="1" x:Name="TokenBox" PasswordChar="*" Watermark="与主要机器版本一致" Margin="0,0,0,8" />
+                  <TextBlock Grid.Row="3" Text="设备名" FontSize="12" Foreground="#8A93A3" VerticalAlignment="Center" />
+                  <TextBox Grid.Row="3" Grid.Column="1" x:Name="DeviceBox" Watermark="例如 kllber_G" />
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Classes="primary" Content="保存并连接" Click="OnSaveSettings" />
+                  <Button Classes="chip" Content="测试连接" Click="OnTestConnection" />
+                  <TextBlock x:Name="ConnectionStatusText" Text="" FontSize="11" Foreground="#8A93A3"
+                             VerticalAlignment="Center" TextWrapping="Wrap" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- 截图目录 -->
+        <ScrollViewer x:Name="RootView" IsVisible="False" VerticalScrollBarVisibility="Auto">
+          <StackPanel Spacing="14">
+            <Border Classes="card">
+              <StackPanel Spacing="11">
+                <TextBlock Text="本机截图目录" Classes="section" />
+                <TextBlock Text="只读取这一层的截图文件，不上传子目录，不移动、不改名、不删除原图。"
+                           Classes="muted" TextWrapping="Wrap" />
+                <Grid ColumnDefinitions="*,Auto,Auto">
+                  <TextBox x:Name="RootBox" Watermark="选择 Steam 外部副本平铺目录" Margin="0,0,8,0" />
+                  <Button Grid.Column="1" Classes="chip" Content="选择目录" Click="OnBrowseRoot" Margin="0,0,8,0" />
+                  <Button Grid.Column="2" Classes="chip" Content="打开目录" Click="OnOpenRoot" />
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                  <CheckBox x:Name="AutoUploadCheck" Content="自动上传新截图" />
+                  <CheckBox x:Name="ScanOnStartCheck" Content="启动时扫描目录" />
+                </StackPanel>
+                <Grid ColumnDefinitions="Auto,110,Auto,140">
+                  <TextBlock Text="上传并发" FontSize="12" Foreground="#8A93A3" VerticalAlignment="Center" Margin="0,0,8,0" />
+                  <ComboBox x:Name="ConcurrencyBox" Grid.Column="1" SelectedIndex="0" Margin="0,0,16,0">
+                    <ComboBoxItem Content="1" />
+                    <ComboBoxItem Content="2" />
+                  </ComboBox>
+                  <TextBlock Grid.Column="2" Text="分块大小" FontSize="12" Foreground="#8A93A3" VerticalAlignment="Center" Margin="0,0,8,0" />
+                  <ComboBox x:Name="ChunkBox" Grid.Column="3" SelectedIndex="0">
+                    <ComboBoxItem Content="1 MB" />
+                    <ComboBoxItem Content="2 MB" />
+                    <ComboBoxItem Content="4 MB" />
+                  </ComboBox>
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Classes="primary" Content="保存设置" Click="OnSaveSettings" />
+                  <TextBlock x:Name="RootStatusText" Text="" FontSize="11" Foreground="#8A93A3"
+                             VerticalAlignment="Center" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- 同步与上传 -->
+        <ScrollViewer x:Name="SyncView" IsVisible="False" VerticalScrollBarVisibility="Auto">
+          <StackPanel Spacing="14">
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Text="上传队列" Classes="section" />
+                <TextBlock x:Name="SyncSummaryText" Text="暂无记录" Classes="muted" />
+                <ListBox x:Name="QueueList" Height="260" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Classes="chip" Content="刷新列表" Click="OnRefreshQueue" />
+                  <Button Classes="chip" Content="校验已上传" Click="OnVerifyUploaded" />
+                  <Button Classes="chip" Content="重新上传主机缺失" Click="OnRequeueHostMissing" />
+                  <Button Classes="chip" Content="清除记录" Foreground="#FFB4B4" Click="OnClearQueue" />
+                </StackPanel>
+                <TextBlock x:Name="SyncStatusText" Text="" FontSize="11" Foreground="#8A93A3" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- 本机相册 -->
+        <Grid x:Name="AlbumView" IsVisible="False" RowDefinitions="Auto,*">
+          <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto,Auto" Margin="0,0,0,10">
+            <StackPanel Spacing="3">
+              <TextBlock Text="本机副本相册" Classes="section" />
+              <TextBlock x:Name="AlbumSummaryText" Text="只显示本机当前截图目录，不读取主机器归档" Classes="muted" />
+            </StackPanel>
+            <Button Grid.Column="1" Classes="chip" Content="打开副本目录" Click="OnOpenAlbumFolder" Margin="0,0,8,0" />
+            <Button Grid.Column="2" Classes="chip" Content="刷新" Click="OnRefreshAlbum" Margin="0,0,8,0" />
+            <Button Grid.Column="3" Classes="chip" Content="删除选中" Click="OnDeleteAlbumSelected" />
+          </Grid>
+          <Border Grid.Row="1" Classes="card" Padding="10">
+            <Grid>
+              <ListBox x:Name="AlbumList" SelectionMode="Multiple"
+                       Background="Transparent" BorderThickness="0"
+                       DoubleTapped="OnAlbumDoubleTapped">
+                <ListBox.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal" />
+                  </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="local:AlbumItem">
+                    <Border Classes="tile" Width="172" Height="146" Margin="5" Padding="5">
+                      <StackPanel Spacing="4">
+                        <Border Height="101" CornerRadius="5" Background="#0B0D12" ClipToBounds="True">
+                          <Image Source="{Binding Thumb}" Stretch="UniformToFill" />
+                        </Border>
+                        <TextBlock Text="{Binding Name}" FontSize="10" Foreground="#D6DCE8"
+                                   TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding Details}" FontSize="9" Foreground="#7C8595" />
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+              <TextBlock x:Name="AlbumEmptyText" Text="还没有打开本机相册" Classes="muted"
+                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Grid>
+          </Border>
+        </Grid>
+
+        <!-- 设置与关于 -->
+        <ScrollViewer x:Name="SettingsView" IsVisible="False" VerticalScrollBarVisibility="Auto">
+          <StackPanel Spacing="14">
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Text="Windows 启动行为" Classes="section" />
+                <CheckBox x:Name="StartWithWindowsCheck" Content="开机自启动（默认开启，使用当前用户启动项）"
+                          Click="OnAutoStartToggle" />
+                <CheckBox x:Name="StartMinimizedCheck" Content="开机自启动时最小化到托盘" />
+                <CheckBox x:Name="CloseToTrayCheck" Content="关闭窗口时隐藏到托盘" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Classes="primary" Content="保存设置" Click="OnSaveSettings" />
+                  <Button Classes="chip" Content="打开日志目录" Click="OnOpenLogFolder" />
+                  <TextBlock x:Name="SettingsStatusText" Text="" FontSize="11" Foreground="#8A93A3"
+                             VerticalAlignment="Center" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+              <StackPanel Spacing="9">
+                <TextBlock Text="关于" Classes="section" />
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                  <Border Width="42" Height="42" CornerRadius="10" ClipToBounds="True" Background="#0B0D12">
+                    <Image Source="avares://ShotMerge.Secondary/Assets/app-icon-logo-ui.png"
+                           Stretch="Uniform" Width="46" Height="46" />
+                  </Border>
+                  <StackPanel VerticalAlignment="Center" Spacing="2">
+                    <TextBlock Text="ShotMerge 次要机" FontSize="16" FontWeight="SemiBold" Foreground="#F2F5FA" />
+                    <TextBlock Text="Windows 伴生软件 · 只负责上传" FontSize="11" Foreground="#8A93A3" />
+                  </StackPanel>
+                </StackPanel>
+                <Border Height="1" Background="#232833" />
+                <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto">
+                  <TextBlock Grid.Row="0" Text="版本" FontSize="11" Foreground="#8A93A3" Margin="0,0,0,6" />
+                  <TextBlock Grid.Row="0" Grid.Column="1" Text="测试版 v0.1" FontSize="11" Foreground="#D6DCE8" Margin="0,0,0,6" />
+                  <TextBlock Grid.Row="1" Text="主要功能" FontSize="11" Foreground="#8A93A3" Margin="0,0,0,6" />
+                  <TextBlock Grid.Row="1" Grid.Column="1" Text="监听本机截图、上传到主要机器版本" FontSize="11" Foreground="#D6DCE8" Margin="0,0,0,6" />
+                  <TextBlock Grid.Row="2" Text="教程" FontSize="11" Foreground="#8A93A3" />
+                  <TextBlock Grid.Row="2" Grid.Column="1" Text="完整教程在主要机器版本中" FontSize="11" Foreground="#D6DCE8" />
+                </Grid>
+                <TextBlock Text="这是 Windows 次要机器版本，是伴生软件。第一次使用请先安装主要机器版本；它不提供主机端的完整整理和相册功能。"
+                           Classes="muted" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>

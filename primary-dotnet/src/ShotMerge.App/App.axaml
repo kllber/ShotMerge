@@ -1,0 +1,114 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ShotMerge.App.App"
+             RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme />
+
+    <!-- 基础控件 -->
+    <Style Selector="TextBlock.h1">
+      <Setter Property="FontSize" Value="30" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="#F2F5FA" />
+    </Style>
+
+    <Style Selector="TextBlock.muted">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Foreground" Value="#8A93A3" />
+    </Style>
+
+    <Style Selector="TextBlock.section">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#D6DCE8" />
+    </Style>
+
+    <!-- 侧边栏按钮 -->
+    <Style Selector="Button.nav">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#A7B0C0" />
+      <Setter Property="Padding" Value="14,11" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="Button.nav:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#1D222B" />
+    </Style>
+    <Style Selector="Button.nav.active">
+      <Setter Property="Background" Value="#1E2A44" />
+      <Setter Property="Foreground" Value="#DCE7FF" />
+    </Style>
+
+    <!-- 筛选小按钮 -->
+    <Style Selector="Button.chip">
+      <Setter Property="Background" Value="#1B1F27" />
+      <Setter Property="Foreground" Value="#9AA4B4" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="15,7" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="Button.chip:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#232A35" />
+    </Style>
+    <Style Selector="Button.chip.active">
+      <Setter Property="Background" Value="#24344F" />
+      <Setter Property="Foreground" Value="#DCE7FF" />
+    </Style>
+
+    <!-- 主按钮 -->
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#4C8DFF" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="18,10" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#6AA1FF" />
+    </Style>
+
+    <!-- 输入框 -->
+    <Style Selector="TextBox">
+      <Setter Property="Background" Value="#1B1F27" />
+      <Setter Property="Foreground" Value="#E8ECF3" />
+      <Setter Property="BorderBrush" Value="#2A303B" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="12,8" />
+    </Style>
+
+    <!-- 卡片 -->
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="#15181E" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="BorderBrush" Value="#232833" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BoxShadow" Value="0 10 34 0 #66000000" />
+    </Style>
+
+    <Style Selector="Border.tile">
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="BorderBrush" Value="#2A3140" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+  </Application.Styles>
+
+  <TrayIcon.Icons>
+    <TrayIcons>
+      <TrayIcon Icon="avares://ShotMerge.App/Assets/tray.png" ToolTipText="ShotMerge">
+        <TrayIcon.Menu>
+          <NativeMenu>
+            <NativeMenuItem Header="打开 ShotMerge" Click="OnTrayOpen" />
+            <NativeMenuItemSeparator />
+            <NativeMenuItem Header="退出" Click="OnTrayExit" />
+          </NativeMenu>
+        </TrayIcon.Menu>
+      </TrayIcon>
+    </TrayIcons>
+  </TrayIcon.Icons>
+</Application>

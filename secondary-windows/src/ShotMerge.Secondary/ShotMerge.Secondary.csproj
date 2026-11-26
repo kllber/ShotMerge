@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ShotMerge.Secondary</AssemblyName>
+    <RootNamespace>ShotMerge.Secondary</RootNamespace>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <PublishSingleFile>false</PublishSingleFile>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.1.3" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.1.3" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.1.3" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.1.3" />
+    <PackageReference Include="Magick.NET-Q16-AnyCPU" Version="14.16.0" />
+    <PackageReference Include="Microsoft.Win32.Registry" Version="5.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/**" Exclude="Assets/app.ico" />
+    <Content Include="Assets\app.ico" Link="ShotMerge.Secondary.ico"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- 共享主端的文件名解析与 Steam 只读检测实现，避免两套规则漂移。 -->
+  <ItemGroup>
+    <Compile Include="..\..\..\primary-dotnet\src\ShotMerge.Core\ScreenshotName.cs"
+             Link="Core\Shared\ScreenshotName.cs" />
+    <Compile Include="..\..\..\primary-dotnet\src\ShotMerge.Server\SteamGameLibrary.cs"
+             Link="Core\Shared\SteamGameLibrary.cs" />
+    <Compile Include="..\..\..\primary-dotnet\src\ShotMerge.Server\SteamGameState.cs"
+             Link="Core\Shared\SteamGameState.cs" />
+  </ItemGroup>
+</Project>

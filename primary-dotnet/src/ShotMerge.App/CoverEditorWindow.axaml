@@ -1,0 +1,64 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ShotMerge.App.CoverEditorWindow"
+        Title="调整相册封面"
+        Width="900" Height="640"
+        MinWidth="780" MinHeight="560"
+        WindowStartupLocation="CenterOwner"
+        Background="#0E1014">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="22">
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+      <StackPanel Spacing="4">
+        <TextBlock Text="调整相册封面" FontSize="22" FontWeight="Bold" Foreground="#F2F5FA" />
+        <TextBlock x:Name="SourceText" FontSize="12" Foreground="#8A93A3"
+                   TextTrimming="CharacterEllipsis" />
+      </StackPanel>
+      <TextBlock Grid.Column="1" Text="拖拽图片调整位置，滚轮/滑杆等比缩放"
+                 FontSize="12" Foreground="#8A93A3" VerticalAlignment="Center" />
+    </Grid>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,260" Margin="0,16,0,12">
+      <Border x:Name="Viewport" Width="480" Height="306"
+              HorizontalAlignment="Left" VerticalAlignment="Top"
+              Background="#11151C" BorderBrush="#2A3140" BorderThickness="1"
+              CornerRadius="12" ClipToBounds="True"
+              PointerPressed="OnViewportPointerPressed"
+              PointerMoved="OnViewportPointerMoved"
+              PointerReleased="OnViewportPointerReleased"
+              PointerWheelChanged="OnViewportWheel">
+        <Canvas x:Name="ViewportCanvas">
+          <Image x:Name="SourceImage" Stretch="Fill" />
+        </Canvas>
+      </Border>
+
+      <StackPanel Grid.Column="1" Spacing="8" Margin="18,0,0,0">
+        <TextBlock Text="效果预览" FontSize="14" FontWeight="SemiBold" Foreground="#D6DCE8" />
+        <Border Width="240" Height="153" Background="#11151C"
+                BorderBrush="#2A3140" BorderThickness="1"
+                CornerRadius="10" ClipToBounds="True">
+          <Canvas x:Name="PreviewCanvas">
+            <Image x:Name="PreviewImage" Stretch="Fill" />
+          </Canvas>
+        </Border>
+        <TextBlock Text="输出比例 480 × 306；原图不会被修改。"
+                   FontSize="11" Foreground="#8A93A3" TextWrapping="Wrap" />
+        <TextBlock x:Name="EditorStatus" FontSize="12" Foreground="#D9A05B"
+                   TextWrapping="Wrap" />
+      </StackPanel>
+    </Grid>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+      <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+        <TextBlock Text="缩放" FontSize="12" Foreground="#8A93A3" VerticalAlignment="Center" />
+        <Slider x:Name="ZoomSlider" Width="220" Minimum="1" Maximum="4" Value="1"
+                ValueChanged="OnZoomSliderChanged" />
+      </StackPanel>
+
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+        <Button Content="重置" Classes="chip" Click="OnReset" />
+        <Button Content="取消" Classes="chip" Click="OnCancel" />
+        <Button x:Name="SaveButton" Content="保存封面" Classes="primary" Click="OnSave" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>

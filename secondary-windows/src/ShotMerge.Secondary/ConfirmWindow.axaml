@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ShotMerge.Secondary.ConfirmWindow"
+        Title="确认"
+        Width="480" Height="230"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#0B0D12">
+  <Grid RowDefinitions="*,Auto" Margin="24">
+    <TextBlock x:Name="MessageText" Grid.Row="0" FontSize="13" Foreground="#D6DCE8"
+               TextWrapping="Wrap" VerticalAlignment="Center" />
+    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="9">
+      <Button Classes="chip" Content="取消" Click="OnCancel" />
+      <Button Classes="primary" Content="确认" Click="OnConfirm" />
+    </StackPanel>
+  </Grid>
+</Window>

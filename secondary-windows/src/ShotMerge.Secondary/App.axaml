@@ -1,0 +1,94 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ShotMerge.Secondary.App"
+             RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme />
+
+    <Style Selector="TextBlock.h1">
+      <Setter Property="FontSize" Value="26" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="#F2F5FA" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="#8A93A3" />
+    </Style>
+    <Style Selector="TextBlock.section">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#D6DCE8" />
+    </Style>
+    <Style Selector="Button.nav">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#A7B0C0" />
+      <Setter Property="Padding" Value="12,9" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="Button.nav:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#1D222B" />
+    </Style>
+    <Style Selector="Button.nav.active">
+      <Setter Property="Background" Value="#1E2A44" />
+      <Setter Property="Foreground" Value="#DCE7FF" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#3D7FE8" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="15,8" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.chip">
+      <Setter Property="Background" Value="#1B1F27" />
+      <Setter Property="Foreground" Value="#B8C2D2" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="12,6" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="Background" Value="#1B1F27" />
+      <Setter Property="Foreground" Value="#E8ECF3" />
+      <Setter Property="BorderBrush" Value="#2A303B" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="9,7" />
+    </Style>
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="#15181E" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="BorderBrush" Value="#232833" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Padding" Value="18" />
+    </Style>
+    <Style Selector="Border.tile">
+      <Setter Property="Background" Value="#101318" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="BorderBrush" Value="#2A3140" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+  </Application.Styles>
+
+  <TrayIcon.Icons>
+    <TrayIcons>
+      <TrayIcon Icon="avares://ShotMerge.Secondary/Assets/tray.png"
+                ToolTipText="ShotMerge 次要机">
+        <TrayIcon.Menu>
+          <NativeMenu>
+            <NativeMenuItem Header="打开 ShotMerge 次要机" Click="OnTrayOpen" />
+            <NativeMenuItem Header="暂停/继续上传" Click="OnTrayPause" />
+            <NativeMenuItem Header="立即上传待传项" Click="OnTrayUpload" />
+            <NativeMenuItemSeparator />
+            <NativeMenuItem Header="退出" Click="OnTrayExit" />
+          </NativeMenu>
+        </TrayIcon.Menu>
+      </TrayIcon>
+    </TrayIcons>
+  </TrayIcon.Icons>
+</Application>
