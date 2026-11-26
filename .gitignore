@@ -18,6 +18,9 @@ dist/
 # 内部交接文档：包含本机路径/测试数据，不进入公开仓库
 维护约定.md
 
+# 本机发布/回滚归档：不进入 Git，也不参与软件打包
+_local_archive/
+
 # Windows 发布产物（由 dotnet publish 生成）
 primary-dotnet/publish/
 secondary-windows/publish/
