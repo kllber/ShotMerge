@@ -519,8 +519,9 @@
                 <TextBlock Text="下载“次要机器SteamOS版本”本软件。" Classes="h3" />
                 <TextBlock Classes="body"
                            Text="在运行 SteamOS 的机器上，在桌面模式用浏览器从本项目的 GitHub 链接下载安装包。" />
-                <TextBlock Text="次要机器SteamOS版本 GitHub 下载页：（后续作者补充）"
-                           FontSize="12" Foreground="#7FB2FF" TextWrapping="Wrap" />
+                <TextBlock Classes="body" Text="GitHub 发布页：" />
+                <SelectableTextBlock Text="https://github.com/kllber/ShotMerge/releases"
+                                     FontSize="12" Foreground="#7FB2FF" TextWrapping="Wrap" />
                 <TextBlock Classes="body" Text="压缩包下载到你可以找到的目录位置，且不要解压。" />
               </StackPanel>
             </Grid>
@@ -681,9 +682,9 @@
                     HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
               <StackPanel Grid.Column="1" Spacing="5">
                 <TextBlock Text="下载“次要机器Windows版本”" Classes="h3" />
-                <TextBlock Classes="body"
-                           Text="次要机器Windows版本 GitHub 下载页：（后续作者补充）"
-                           FontSize="12" Foreground="#7FB2FF" TextWrapping="Wrap" />
+                <TextBlock Classes="body" Text="GitHub 发布页：" />
+                <SelectableTextBlock Text="https://github.com/kllber/ShotMerge/releases"
+                                     FontSize="12" Foreground="#7FB2FF" TextWrapping="Wrap" />
                 <TextBlock Classes="body"
                            Text="压缩包下载到你想安装本软件的目录位置，解压。" />
               </StackPanel>
@@ -912,7 +913,7 @@
             </Border>
             <Border Classes="note">
               <TextBlock Classes="noteText"
-                         Text="注：如此步骤显示错误或未识别到，就说明复制的目录错误或者 Steam 更新了截图命名方式。后者可在本项目 GitHub 发布页反馈。" />
+                         Text="注：如此步骤显示错误或未识别到，就说明复制的目录错误或者 Steam 更新了截图命名方式。后者可在本项目 GitHub 发布页（https://github.com/kllber/ShotMerge/releases）反馈。" />
             </Border>
 
             <Grid ColumnDefinitions="Auto,*" Margin="0,20,0,4">

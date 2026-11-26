@@ -30,3 +30,7 @@ ShotMerge Windows 次要机 使用说明
 - 不要安装到需要管理员权限的 C:\Program Files；本软件是绿色便携程序。
 
 完整教程在主要机器版本中。
+
+项目地址：https://github.com/kllber/ShotMerge
+GitHub 发布页：https://github.com/kllber/ShotMerge/releases
+作者：kllber

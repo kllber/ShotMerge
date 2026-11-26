@@ -314,13 +314,21 @@
                   </StackPanel>
                 </StackPanel>
                 <Border Height="1" Background="#232833" />
-                <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto">
-                  <TextBlock Grid.Row="0" Text="版本" FontSize="11" Foreground="#8A93A3" Margin="0,0,0,6" />
-                  <TextBlock Grid.Row="0" Grid.Column="1" Text="测试版 v0.1" FontSize="11" Foreground="#D6DCE8" Margin="0,0,0,6" />
-                  <TextBlock Grid.Row="1" Text="主要功能" FontSize="11" Foreground="#8A93A3" Margin="0,0,0,6" />
-                  <TextBlock Grid.Row="1" Grid.Column="1" Text="监听本机截图、上传到主要机器版本" FontSize="11" Foreground="#D6DCE8" Margin="0,0,0,6" />
-                  <TextBlock Grid.Row="2" Text="教程" FontSize="11" Foreground="#8A93A3" />
-                  <TextBlock Grid.Row="2" Grid.Column="1" Text="完整教程在主要机器版本中" FontSize="11" Foreground="#D6DCE8" />
+                <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+                  <TextBlock Grid.Row="0" Text="作者" FontSize="11" Foreground="#8A93A3" Margin="0,0,0,6" />
+                  <TextBlock Grid.Row="0" Grid.Column="1" Text="kllber" FontSize="11" Foreground="#D6DCE8" Margin="0,0,0,6" />
+                  <TextBlock Grid.Row="1" Text="版本" FontSize="11" Foreground="#8A93A3" Margin="0,0,0,6" />
+                  <TextBlock Grid.Row="1" Grid.Column="1" Text="测试版 v0.1" FontSize="11" Foreground="#D6DCE8" Margin="0,0,0,6" />
+                  <TextBlock Grid.Row="2" Text="项目地址" FontSize="11" Foreground="#8A93A3" Margin="0,0,0,6" />
+                  <SelectableTextBlock Grid.Row="2" Grid.Column="1" Text="https://github.com/kllber/ShotMerge"
+                                       FontSize="11" Foreground="#7FB2FF" TextWrapping="Wrap" Margin="0,0,0,6" />
+                  <TextBlock Grid.Row="3" Text="GitHub 发布页" FontSize="11" Foreground="#8A93A3" Margin="0,0,0,6" />
+                  <SelectableTextBlock Grid.Row="3" Grid.Column="1" Text="https://github.com/kllber/ShotMerge/releases"
+                                       FontSize="11" Foreground="#7FB2FF" TextWrapping="Wrap" Margin="0,0,0,6" />
+                  <TextBlock Grid.Row="4" Text="主要功能" FontSize="11" Foreground="#8A93A3" Margin="0,0,0,6" />
+                  <TextBlock Grid.Row="4" Grid.Column="1" Text="监听本机截图、上传到主要机器版本" FontSize="11" Foreground="#D6DCE8" Margin="0,0,0,6" />
+                  <TextBlock Grid.Row="5" Text="教程" FontSize="11" Foreground="#8A93A3" />
+                  <TextBlock Grid.Row="5" Grid.Column="1" Text="完整教程在主要机器版本中" FontSize="11" Foreground="#D6DCE8" />
                 </Grid>
                 <TextBlock Text="这是 Windows 次要机器版本，是伴生软件。第一次使用请先安装主要机器版本；它不提供主机端的完整整理和相册功能。"
                            Classes="muted" TextWrapping="Wrap" />

@@ -507,6 +507,9 @@ export function FullPanel() {
             <Card>
               <Row label="插件">ShotMerge 次要机</Row>
               <Row label="版本">0.1.0</Row>
+              <Row label="作者">kllber</Row>
+              <Row label="项目地址" color={C.accent}>https://github.com/kllber/ShotMerge</Row>
+              <Row label="GitHub 发布页" color={C.accent}>https://github.com/kllber/ShotMerge/releases</Row>
               <Row label="职责">监听、优先上传、状态记录；不做目录整理</Row>
               <Row label="数据位置">Decky settings / runtime 目录</Row>
               <Row label="权限">不使用 root，不修改系统网络</Row>

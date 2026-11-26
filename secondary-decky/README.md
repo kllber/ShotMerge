@@ -1,5 +1,9 @@
 # ShotMerge 次要机（SteamOS / Decky）
 
+> 作者：kllber  
+> 项目地址：https://github.com/kllber/ShotMerge  
+> GitHub 发布页：https://github.com/kllber/ShotMerge/releases
+
 ShotMerge 的次要机端主要做四件事：
 
 - 监听 Steam 外部副本目录里的新截图；

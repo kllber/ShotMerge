@@ -250,13 +250,16 @@
                 </StackPanel>
               </Grid>
               <Border Height="1" Background="#232833" />
-              <Grid ColumnDefinitions="110,*" RowDefinitions="Auto,Auto,Auto">
+              <Grid ColumnDefinitions="110,*" RowDefinitions="Auto,Auto,Auto,Auto">
                 <TextBlock Grid.Row="0" Text="作者" FontSize="12" Foreground="#8A93A3" Margin="0,0,0,8" />
                 <TextBlock Grid.Row="0" Grid.Column="1" Text="kllber" FontSize="12" Foreground="#D6DCE8" Margin="0,0,0,8" />
                 <TextBlock Grid.Row="1" Text="版本" FontSize="12" Foreground="#8A93A3" Margin="0,0,0,8" />
                 <TextBlock Grid.Row="1" Grid.Column="1" Text="测试版 v0.1" FontSize="12" Foreground="#D6DCE8" Margin="0,0,0,8" />
-                <TextBlock Grid.Row="2" Text="GitHub 发布页" FontSize="12" Foreground="#8A93A3" />
-                <SelectableTextBlock Grid.Row="2" Grid.Column="1" Text="（后续作者补充）"
+                <TextBlock Grid.Row="2" Text="项目地址" FontSize="12" Foreground="#8A93A3" Margin="0,0,0,8" />
+                <SelectableTextBlock Grid.Row="2" Grid.Column="1" Text="https://github.com/kllber/ShotMerge"
+                                     FontSize="12" Foreground="#7FB2FF" TextWrapping="Wrap" Margin="0,0,0,8" />
+                <TextBlock Grid.Row="3" Text="GitHub 发布页" FontSize="12" Foreground="#8A93A3" />
+                <SelectableTextBlock Grid.Row="3" Grid.Column="1" Text="https://github.com/kllber/ShotMerge/releases"
                                      FontSize="12" Foreground="#7FB2FF" TextWrapping="Wrap" />
               </Grid>
             </StackPanel>
