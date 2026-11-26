@@ -1,86 +1,151 @@
+<p align="center">
+  <img src="docs/assets/readme-banner.png" alt="ShotMerge - 多设备 Steam 截图汇聚" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/kllber/ShotMerge/releases/tag/v0.1.0">
+    <img src="https://img.shields.io/badge/version-v0.1.0-4C8DFF?style=flat-square" alt="version">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-Apache--2.0-4C8DFF?style=flat-square" alt="license">
+  </a>
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-4C8DFF?style=flat-square" alt="Windows">
+  <img src="https://img.shields.io/badge/platform-SteamOS%20%2F%20Decky-7A8CFF?style=flat-square" alt="SteamOS / Decky">
+  <img src="https://img.shields.io/badge/.NET-8-512BD4?style=flat-square" alt=".NET 8">
+  <a href="https://github.com/kllber/ShotMerge/releases">
+    <img src="https://img.shields.io/github/downloads/kllber/ShotMerge/total?style=flat-square" alt="downloads">
+  </a>
+</p>
+
 # ShotMerge
 
-跨设备 Steam **未压缩截图**（外部副本）同步与合并工具。
+**把散落在不同设备上的 Steam 截图，收进一个完整的游戏相册。**
 
-- **次要机（SteamOS / Decky 插件）**：检测游戏退出、优先上传该游戏截图、其余待传项弹窗询问；另提供按需打开的“本机副本相册管理”，用于主动删除本机副本；不做目录整理。
-- **次要机（Windows 伴生版）**：与 Decky 次端同功能的上传端，额外提供 Windows 托盘、开机自启动和窗口化设置；不启动主机服务、不整理截图。
-- **主机（Windows / .NET）**：常驻托盘，负责接收、按 `游戏名_AppID` 归档、去重、来源标注，并提供类相册浏览界面。
-- **首版传输**：局域网直连（可插拔适配器，预留未来传输方式）。
+同一款游戏，白天在 Windows 电脑上玩，晚上又在 Steam Deck 或另一台电脑上玩；截图因此分散在不同设备、不同目录里，时间线断了，手动合并还容易重名覆盖。
+
+ShotMerge 用一个 **Windows 主要机器版本** 作为汇聚点，再用 **Windows 或 SteamOS 次要机器版本** 把其他设备的截图自动送回来。归档、去重、相册和封面统一由主端完成，原截图文件名保持不变。
+
+## 它解决什么问题？
+
+- **截图不再分散**：Windows 电脑、另一台 Windows 电脑、SteamOS 掌机的截图都能汇总到一个相册。
+- **同一游戏只有一个文件夹**：按 `游戏名_AppID` 归档，不再靠手工整理。
+- **不会重名覆盖**：原文件名保留；同名同内容只留一份，同名不同内容会报告冲突。
+- **不用云盘**：局域网直连，截图始终在自己的电脑上。
+- **边玩边收**：次端监听新截图，游戏退出后优先上传，已经传过的不会重复传。
 
 ## 下载哪个版本？
 
-| 你的设备 | 下载文件 | 用途 |
+> **第一次使用，请先安装 Windows 主要机器版本。完整图文教程在主端软件里。**
+
+| 你的设备 | 下载安装包 | 它做什么 |
 | --- | --- | --- |
-| Windows 主电脑 | `ShotMerge-Windows-Primary-v0.1.0.zip` | 主要机器版本：接收、归档、相册、教程；**先安装这个** |
-| 另一台 Windows 电脑 | `ShotMerge-Windows-Secondary-v0.1.0.zip` | Windows 次要机：只负责把本机截图上传到主要机器 |
-| SteamOS / Steam Deck / Bazzite | `ShotMerge-SteamOS-Decky-v0.1.0.zip` | SteamOS Decky 次要机：上传掌机截图 |
+| Windows 主电脑 | **[ShotMerge-Windows-Primary-v0.1.0.zip](https://github.com/kllber/ShotMerge/releases/download/v0.1.0/ShotMerge-Windows-Primary-v0.1.0.zip)** | 接收、归档、相册、封面、教程；所有截图的汇聚点 |
+| 另一台 Windows 电脑 | **[ShotMerge-Windows-Secondary-v0.1.0.zip](https://github.com/kllber/ShotMerge/releases/download/v0.1.0/ShotMerge-Windows-Secondary-v0.1.0.zip)** | 只负责监听本机截图并上传到主端，带托盘和开机自启动 |
+| SteamOS / Steam Deck / Bazzite | **[ShotMerge-SteamOS-Decky-v0.1.0.zip](https://github.com/kllber/ShotMerge/releases/download/v0.1.0/ShotMerge-SteamOS-Decky-v0.1.0.zip)** | Decky 插件，负责掌机截图上传 |
 
-- **第一次使用先安装主要机器版本**；完整图文教程在主要机器版本内。
-- 次要机器版本是伴生上传端，不提供主要机器版本的归档、相册和教程。
-- 一台设备只安装主要机器版本，其他电脑/掌机安装对应次要机版本。
-- 校验文件：`SHA256SUMS.txt`。
+一台设备安装一个角色：主电脑装主端，其他电脑/掌机装对应的次端。
 
-下载地址：[最新 Release](https://github.com/kllber/ShotMerge/releases/latest)
+不想自己挑？直接去 **[最新 Release](https://github.com/kllber/ShotMerge/releases/latest)** 下载。
 
-## 硬约束
+## 三步开始
 
-1. 所有产物只留在本工程目录内，不安装系统级组件、不修改系统配置；唯一例外是 Windows 当前用户的开机自启动项（默认开启，可在设置中关闭并删除，不写 HKLM、不需要管理员权限），以及发布版首次启动在桌面创建的用户快捷方式 `ShotMerge.lnk`。
-2. 对 ROG Ally（Bazzite）零侵入：不碰网络配置（防火墙/路由/MTU/DNS/NetworkManager/avahi），不用 root，不建系统服务，不锁唤醒。
-3. 后台低占用：事件驱动、无轮询、流式传输、空闲休眠；游戏运行时让路。
-4. **反作弊红线：不注入游戏进程、不读写游戏内存、不做 Overlay、不挂钩键鼠、不装驱动、不改游戏文件。** 详见 `docs/反作弊与合规红线.md`。
+### 1. 安装主端
 
-详见 `docs/非侵入与性能约束.md`。
+把 `ShotMerge-Windows-Primary` 解压到可写目录，运行 `ShotMerge.App.exe`。  
+第一次打开会显示图文教程，建议按教程选择 Steam 外部副本目录。
 
-## 目录结构
+### 2. 配置主端连接
 
+在主端打开 **连接 → 局域网配置**：
+
+- 打开“允许局域网访问”
+- 确认端口，默认 `8765`
+- 设置一个访问令牌
+- 重启主端让监听生效
+- 记下页面显示的局域网 IP
+
+### 3. 配置次端
+
+在另一台电脑或掌机上安装对应的次端，填写：
+
+```text
+主端 IP
+端口
+访问令牌
+设备名
 ```
-.
-├── docs/                    # 设计与协议文档
-├── secondary-decky/         # SteamOS Decky 次要机（React/TS + Python asyncio）
-├── secondary-windows/       # Windows 次要机（Avalonia 伴生上传端）
-├── primary-dotnet/          # 主机 .NET 应用（Avalonia + Kestrel）
-├── scripts/                 # 本地工具链与开发脚本（产物落在本目录）
-└── README.md
+
+次端选择自己的 Steam 截图外部副本目录，保存后点“测试连接”。  
+之后正常游戏、截图，退出游戏时次端会优先上传，主端自动归档。
+
+## 主要功能
+
+### Windows 主端
+
+- 常驻托盘，接收次端上传
+- 按 `游戏名_AppID` 归档，保留原文件名
+- 哈希去重、冲突不覆盖
+- 游戏相册、全屏看图、搜索、日期排序
+- 自定义游戏封面
+- 游戏退出后自动整理新截图
+- 同名多格式旧图清理（只移动，不删除）
+- 用户数据备份/恢复
+- 首次使用图文教程
+
+### Windows 次端
+
+- 独立伴生应用，带托盘和开机自启动
+- 监听本机截图目录，自动上传
+- 游戏退出后优先上传
+- 断点续传、失败重试、排除名单
+- 校验主机文件是否还存在
+- 本机副本相册，可主动删除本机原图
+- 显示当前运行中的 Steam 游戏
+
+### SteamOS Decky 次端
+
+- QAM 状态面板 + 全屏控制面板
+- 监听 Steam 外部副本目录
+- 游戏退出后优先上传
+- SQLite 状态 + 断点续传
+- 排除名单同步
+- 本机副本相册管理
+
+## 不做什么
+
+ShotMerge 不注入游戏、不读写游戏内存、不做 Overlay、不挂钩键鼠、不装驱动、不修改游戏文件、不拦截游戏网络，也不需要管理员权限。
+
+主端和次端只通过局域网通信，不需要注册账号，不需要上传到云盘。
+
+## 文档与教程
+
+- **完整图文教程在 Windows 主要机器版本内**，左侧底部“使用教程”。
+- 次端是伴生上传工具，不包含主端的完整教程。
+- 主端连接页会显示当前局域网 IP 和访问令牌。
+
+## 构建
+
+<details>
+<summary>给开发者：从源码构建</summary>
+
+需要 .NET 8 SDK。
+
+```bash
+dotnet build primary-dotnet/ShotMerge.sln
+dotnet run --project primary-dotnet/tests/ShotMerge.Smoke/ShotMerge.Smoke.csproj
 ```
 
-## 当前状态
+Windows 次端：
 
-- [x] 需求与规则对齐
-- [x] 设计草案 / 传输协议 / 约束文档
-- [x] 主机：接收服务、按 `游戏名_AppID` 归档、去重、冲突不覆盖
-- [x] 主机：历史平铺截图整理、托盘常驻
-- [x] 主机：相册接真实数据（缩略图、来源设备）
-- [x] 主机：设置页 + 配置持久化 + 搜索/筛选
-- [x] 主机：连接页 / 传输页 / 左侧当前游戏与次要机状态面板 / 首次教程
-- [x] 主机：设置页缓存管理（缩略图/游戏名缓存可清理；运行数据不可删；自定义封面不随缓存删除）
-- [x] 主机：设置修改后自动保存；截图目录运行时切换；端口/局域网变更弹框重启；外部目录确认弹框
-- [x] 主机：右键游戏可重命名/从相册或电脑换封面；封面选择默认新图在上并支持日期排序；封面拖拽、滚轮缩放、480×306 输出
-- [x] 主机：AVIF 按需解码；JXR/JXL/EXR/HDR 识别提示
-- [x] 主机：日期正序/倒序（默认最新在上，不重载缩略图）
-- [x] 主机：相册/截图/传输/连接卡片响应式铺满；左侧当前游戏与次要机状态
-- [x] 主机：自动整理只等待当前 AppID，不被 Wallpaper Engine/SteamVR 等全局阻塞
-- [x] 工具页：设置移到底部；原位置新增“工具”，打开安装目录内独立转换工具
-- [x] 独立工具：把 Steam 原生 `userdata/<账户ID>/760/remote/<AppID>/screenshots` 截图复制并重命名为 `AppID_时间戳_序号`
-- [x] 新版图文教程：左侧 01–06 目录/子目录、新增“新用户/老用户”、SteamOS/Windows 版本占位、数据备份导入图、基础流程演示图/框注、旧图迁移 7 张演示图、主要机器开启局域网、Steam/Decky 截图；非模态，间距优化，边看边操作
-- [x] 设置页“关于”：作者 kllber、版本、GitHub 发布页；侧边栏不再显示版本号
-- [x] 发布版首次启动创建桌面 ShotMerge 快捷方式，使用随包圆角图标；仅执行一次，无常驻开销
-- [x] 设置页用户数据备份：导出单文件“SM用户数据”，导入一刀切覆盖设置/自定义封面/排除记录/运行数据；失败提示原因并回滚
-- [x] 主要机器版本应用图标：exe/快捷方式、任务栏窗口、托盘、软件内 Logo 统一透明圆角抗锯齿图标
-- [x] 游戏详情照片右键删除并加入“永不上传”排除名单；支持多选批量删除/排除，排除名单持久化并同步次要机
-- [x] 主机：同名不同格式的压缩旧截图自动识别，保留字节体积最大的副本（通常为未压缩图），较小文件移到桌面 `ShotMerge_重复压缩截图`，不删除
-- [x] 主机：连接页“刷新”主动 UDP 查询次要机在线状态；只在点击时查询
-- [x] 主机/次要机：缩略图滚动到未加载区域自动加载；主机器滚到第一张未加载图附近即预取，修复删除后段照片导致缩略图消失
-- [x] 主机：Windows 开机自启动默认开启，设置页可关闭；写/删当前用户启动项，不需要管理员权限
-- [x] Windows 次要机：独立伴生应用、首次提示、托盘、开机自启、上传队列、断点续传、排除名单、主机缺失校验、本机相册、游戏退出优先；构建/核心测试通过，Windows 实机待验收
-- [x] 次要机：相册大图打开后手柄直接聚焦右上角关闭按钮；大图显示尺寸增大
-- [x] 连接页当前设备文案改为“当前设备运行的是‘主要机器版本’”
-- [x] 构建与端到端实测（Core / Server / Headless / App）
-- [x] 次要机 Decky 插件：inotify、上传队列、SQLite 状态库、游戏退出桥接
-- [x] 次要机 QAM 只显示状态/关键数据；配置/扫描/校验/重传在全屏控制面板（代码/构建；待 SteamOS 实机验证）
-- [x] 次要机本机副本相册管理：仅在打开页面时运行临时本地图片服务，支持多选删除本机原副本；关闭即停止
-- [x] Decky 插件图标：列表白色单色透明图标（1em，已实机确认），控制面板彩色图标
-- [ ] 设备发现与配对
+```bash
+dotnet build secondary-windows/ShotMerge.Secondary.sln
+dotnet run --project secondary-windows/tests/ShotMerge.Secondary.Tests/ShotMerge.Secondary.Tests.csproj
+```
 
-## 开发环境
+SteamOS Decky 次端见 `secondary-decky/README.md`。
 
-见 `docs/开发环境与构建.md`。工具链统一安装到本目录 `.tools/` 下，不污染系统。
+</details>
+
+## 许可证
+
+Apache-2.0。欢迎在遵守许可证的前提下使用、修改和分发。
